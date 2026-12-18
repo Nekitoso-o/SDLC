@@ -1,0 +1,35 @@
+@startuml
+skinparam dpi 215
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #25374B
+skinparam defaultTextAlignment center
+skinparam BorderColor #344D66
+skinparam ArrowFontSize 15
+skinparam ArrowFontColor #172A40
+skinparam FontColor #132639
+skinparam monochrome false
+skinparam stateBackgroundColor #F1F6FB
+skinparam stateBorderColor #344D66
+skinparam nodesep 35
+skinparam ranksep 32
+state "Карточка в каталоге" as Card {
+ state pick <<choice>>
+ [*] --> pick
+ state "В планах\nBacklog" as B
+ state "В процессе\nPlaying" as P
+ state "На паузе\nPaused" as A
+ state "Пройдена\nCompleted" as C
+ state "В списке желаний\nWishlist" as W
+ pick --> B : [Backlog]
+ pick --> P : [Playing]
+ pick --> A : [Paused]
+ pick --> C : [Completed]
+ pick --> W : [Wishlist]
+}
+[*] --> Card : UC-01 / сохранить карточку
+Card --> Card : UC-06, UC-07\n[статус изменён]\n/ выбрать новый статус
+Card --> [*] : UC-08 [удаление подтверждено]\n/ удалить запись
+@enduml

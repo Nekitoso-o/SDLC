@@ -1,0 +1,47 @@
+@startuml
+skinparam dpi 215
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #25374B
+skinparam defaultTextAlignment center
+skinparam BorderColor #344D66
+skinparam ArrowFontSize 15
+skinparam ArrowFontColor #172A40
+skinparam FontColor #132639
+skinparam monochrome false
+skinparam activityBackgroundColor #EFF5FA
+skinparam activityBorderColor #344D66
+skinparam activityDiamondBackgroundColor #FFFFFF
+skinparam activityDiamondBorderColor #344D66
+skinparam swimlaneBorderColor #889BAA
+|Владелец коллекции|
+start
+:Нажать «+ Add Game»;
+|Game Shelf|
+:Открыть форму;
+repeat
+|Владелец коллекции|
+:Заполнить форму;
+if (Сохранить игру?) then (да)
+|Game Shelf|
+:Проверить ввод;
+else (отмена)
+:Закрыть форму;
+stop
+endif
+backward :Указать ошибку;
+repeat while (Есть ошибки?) is (да) not (нет)
+:Начать транзакцию;
+:Записать карточку;
+if (Запись успешна?) then (да)
+:Зафиксировать изменения;
+:Рассчитать метку активности;
+:Обновить таблицу;
+else (нет)
+:Откатить транзакцию;
+:Сообщить об ошибке;
+endif
+stop
+@enduml

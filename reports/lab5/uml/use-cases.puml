@@ -1,0 +1,43 @@
+@startuml
+skinparam dpi 215
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #25374B
+skinparam defaultTextAlignment center
+skinparam BorderColor #344D66
+skinparam ArrowFontSize 15
+skinparam ArrowFontColor #172A40
+skinparam FontColor #132639
+skinparam monochrome false
+left to right direction
+skinparam usecaseBackgroundColor #F0F5FA
+skinparam usecaseBorderColor #344D66
+skinparam nodesep 15
+skinparam ranksep 48
+actor "Владелец\nколлекции" as Owner
+rectangle "Game Shelf" {
+ usecase "UC-01\nДобавить игру" as Add
+ usecase "UC-02\nПросмотреть каталог" as View
+ usecase "UC-03\nНайти игры" as Search
+ usecase "UC-04\nОпределить\nактивность" as Calc
+ usecase "UC-05\nПоказать неактивные\nигры" as Idle
+ usecase "UC-06\nИзменить статус\nвыбранных игр" as Update
+ usecase "UC-07\nИзменить карточку" as Edit
+ usecase "UC-08\nУдалить игру" as Del
+}
+Owner --> Add
+Owner --> View
+Owner --> Search
+Owner --> Idle
+Owner --> Update
+Owner --> Edit
+Owner --> Del
+Add ..> Calc : <<include>>
+View ..> Calc : <<include>>
+Update ..> Calc : <<include>>
+Edit ..> Calc : <<include>>
+Search ..> View : <<extend>>
+Idle ..> View : <<extend>>
+@enduml

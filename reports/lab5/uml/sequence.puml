@@ -1,0 +1,62 @@
+@startuml
+skinparam dpi 215
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam ArrowColor #25374B
+skinparam defaultTextAlignment center
+skinparam BorderColor #344D66
+skinparam ArrowFontSize 15
+skinparam ArrowFontColor #172A40
+skinparam FontColor #132639
+skinparam monochrome false
+hide footbox
+skinparam sequence {
+ ParticipantBackgroundColor #EAF1F8
+ ParticipantBorderColor #344D66
+ LifeLineBorderColor #344D66
+ LifeLineBackgroundColor #EAF1F8
+ ActivationBorderColor #344D66
+ GroupBackgroundColor #F1F6FB
+}
+skinparam ParticipantPadding 10
+skinparam sequenceMessageAlign center
+skinparam SequenceMessageSpacing 12
+participant ":GameFormDialog" as F
+participant ":CatalogService" as S
+participant ":SqliteGameRepository" as R
+[-> F : Сохранить
+activate F
+F -> S : Добавить игру
+activate S
+S -> R : Сохранить карточку
+activate R
+create participant ":Connection" as C
+R -> C : Открыть соединение
+activate C
+R -> C : Начать транзакцию
+R -> C : Вставить запись
+alt Запись успешна
+ C --> R : Идентификатор
+ R -> C : Зафиксировать
+ C --> R : Подтверждение
+else Ошибка записи
+ C --> R : Ошибка
+ R -> C : Отменить изменения
+ C --> R : Откат выполнен
+end
+R -> C : Закрыть соединение
+deactivate C
+R --> S : Результат записи
+deactivate R
+S --> F : Карточка или ошибка
+deactivate S
+F -->[ : Результат
+deactivate F
+F -[hidden]> C
+destroy C
+destroy R
+destroy S
+destroy F
+@enduml
